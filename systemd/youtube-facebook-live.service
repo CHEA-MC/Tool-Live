@@ -1,0 +1,24 @@
+[Unit]
+Description=YouTube to Facebook Live Streaming Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# __APP_USER__ and __APP_DIR__ are substituted by install.sh
+User=__APP_USER__
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=-__APP_DIR__/.env
+ExecStart=__APP_DIR__/venv/bin/python3 __APP_DIR__/main.py --start --source ${STREAM_SOURCE} --key ${FACEBOOK_STREAM_KEY} --rtmps-url ${FACEBOOK_RTMPS_URL} --profile ${STREAM_PROFILE}
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:__APP_DIR__/logs/service.log
+StandardError=append:__APP_DIR__/logs/service.log
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
